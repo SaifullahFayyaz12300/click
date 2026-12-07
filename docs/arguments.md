@@ -95,6 +95,29 @@ And from the command line:
    more about how to handle files in parameters.
 ```
 
+```{admonition} Optional Arguments Before a Variadic Argument
+:class: warning
+
+   Placing an argument with a default value (an optional argument)
+   before a variadic argument (`nargs=-1`) leads to ambiguous parsing.
+   Values are assigned in order, so the optional argument always
+   consumes the first value, and the variadic argument receives only
+   the values that are left.
+
+   If the variadic argument is required, this combination does not
+   work: a single value is taken by the optional argument, leaving
+   nothing for the variadic argument, which then fails as missing.
+   There is no way for a user to skip the optional argument and pass
+   values to the variadic argument only, so an optional argument
+   before a required variadic argument is not supported.
+
+   If the variadic argument is optional as well, parsing works, but
+   how the values are split between the two arguments is purely
+   positional, which may not match what the user intended. Use this
+   combination sparingly. Prefer an option for the optional value
+   instead, which can be given in any order or omitted entirely.
+```
+
 ## Argument Escape Sequences
 
 If you want to process arguments that look like options, like a file
